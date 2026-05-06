@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Syne:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Syne', sans-serif;
+  background: #0a0a0f;
+  color: white;
+}
+
+/* GRID BACKGROUND */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* HEADER */
+header {
+  text-align: center;
+  padding: 30px;
+}
+
+header h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2.5rem;
+  background: linear-gradient(90deg,#00d4ff,#a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.user {
+  color: #00d4ff;
+}
+
+/* GRID */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+/* CARD */
+.card {
+  background: rgba(255,255,255,0.05);
+  border-radius: 16px;
+  padding: 25px;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,0.1);
+  text-align: center;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 0 20px #00d4ff;
+}
+
+/* ICON */
+.card h2 {
+  font-size: 1.8rem;
+}
+
+/* BUTTON */
+.logout {
+  margin: 20px auto;
+  display: block;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg,#ff6b35,#ff8c5a);
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>⚡ PUZZLE CONTROL PANEL</h1>
+  <p>Welcome, <span class="user" id="userName"></span></p>
+</header>
+
+<div class="dashboard">
+
+  <div class="card" onclick="goGame()">
+    <h2>🎮</h2>
+    <p>Play Game</p>
+  </div>
+
+  <div class="card" onclick="goLeaderboard()">
+    <h2>🏆</h2>
+    <p>Leaderboard</p>
+  </div>
+
+  <div class="card" onclick="goHistory()">
+    <h2>📜</h2>
+    <p>History</p>
+  </div>
+
+</div>
+
+<button class="logout" onclick="logout()">🚪 Logout</button>
+
+<script>
+document.getElementById("userName").innerText =
+  localStorage.getItem("user");
+
+function goGame() {
+  window.location.href = "index.html";
+}
+
+function goLeaderboard() {
+  window.location.href = "leaderboard.html";
+}
+
+function goHistory() {
+  window.location.href = "history.html";
+}
+
+function logout() {
+  localStorage.removeItem("user");
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

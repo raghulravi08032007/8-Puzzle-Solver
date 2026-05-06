@@ -1,0 +1,50 @@
+body {
+    font-family: Arial;
+    text-align: center;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+}
+
+h1 {
+    color: #333;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    gap: 10px;
+    justify-content: center;
+    margin: 20px auto;
+}
+
+.tile {
+    width: 100px;
+    height: 100px;
+    background: white;
+    font-size: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.empty {
+    background: transparent;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    background: #0072ff;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.dashboard {
+    margin-top: 20px;
+    background: rgba(255,255,255,0.5);
+    padding: 10px;
+    border-radius: 10px;
+}

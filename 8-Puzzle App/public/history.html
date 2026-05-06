@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>History</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff7e5f, #feb47b, #00d4ff);
+  color: white;
+  min-height: 100vh;
+}
+
+/* Title */
+h1 {
+  text-align: center;
+  padding: 20px;
+  font-size: 2.5rem;
+}
+
+/* Container */
+.container {
+  max-width: 600px;
+  margin: auto;
+  position: relative;
+}
+
+/* Timeline line */
+.container::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: white;
+  opacity: 0.5;
+}
+
+/* Item */
+.item {
+  margin-left: 50px;
+  margin-bottom: 20px;
+  padding: 15px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+}
+
+/* Hover */
+.item:hover {
+  transform: scale(1.03);
+  background: rgba(255,255,255,0.3);
+}
+
+/* Dot */
+.item::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  margin-top: 8px;
+  width: 12px;
+  height: 12px;
+  background: white;
+  border-radius: 50%;
+}
+
+/* Text */
+.item p {
+  margin: 5px 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Back Button -->
+<button onclick="window.location.href='dashboard.html'"
+style="margin:15px;padding:8px 15px;border:none;border-radius:8px;background:white;color:black;cursor:pointer;">
+⬅ Back
+</button>
+
+<h1>📜 History</h1>
+
+<div class="container" id="history"></div>
+
+<script>
+const user = localStorage.getItem("user");
+const data = JSON.parse(localStorage.getItem("history")) || [];
+
+const userHistory = data.filter(d => d.user === user);
+
+const container = document.getElementById("history");
+
+if (userHistory.length === 0) {
+  container.innerHTML = "<p style='text-align:center'>No history yet</p>";
+} else {
+  userHistory.forEach(d => {
+    const div = document.createElement("div");
+    div.className = "item";
+
+    div.innerHTML = `
+      <p><b>Moves:</b> ${d.moves}</p>
+      <p><b>Time:</b> ${d.time}</p>
+    `;
+
+    container.appendChild(div);
+  });
+}
+</script>
+
+</body>
+</html>

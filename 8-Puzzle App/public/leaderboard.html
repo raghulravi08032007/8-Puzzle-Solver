@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Leaderboard</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2, #00d4ff);
+  color: white;
+  min-height: 100vh;
+}
+
+/* Title */
+h1 {
+  text-align: center;
+  padding: 20px;
+  font-size: 2.5rem;
+}
+
+/* Container */
+.container {
+  max-width: 600px;
+  margin: auto;
+}
+
+/* Card */
+.card {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 20px;
+  margin: 10px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+}
+
+/* Hover */
+.card:hover {
+  transform: scale(1.03);
+  background: rgba(255,255,255,0.25);
+}
+
+/* Rank Colors */
+.rank1 { color: gold; font-weight: bold; }
+.rank2 { color: silver; font-weight: bold; }
+.rank3 { color: #cd7f32; font-weight: bold; }
+</style>
+</head>
+
+<body>
+
+<h1>🏆 Leaderboard</h1>
+
+<div class="container" id="leaderboard"></div>
+
+<script>
+const data = JSON.parse(localStorage.getItem("scores")) || [];
+
+// sort by best moves
+data.sort((a, b) => a.moves - b.moves);
+
+const container = document.getElementById("leaderboard");
+
+data.forEach((d, i) => {
+  const div = document.createElement("div");
+  div.className = "card";
+
+  let rankClass = "";
+  if (i === 0) rankClass = "rank1";
+  else if (i === 1) rankClass = "rank2";
+  else if (i === 2) rankClass = "rank3";
+
+  div.innerHTML = `
+    <span class="${rankClass}">#${i+1}</span>
+    <span>${d.user}</span>
+    <span>${d.moves} moves</span>
+  `;
+
+  container.appendChild(div);
+});
+</script>
+
+</body>
+</html>
